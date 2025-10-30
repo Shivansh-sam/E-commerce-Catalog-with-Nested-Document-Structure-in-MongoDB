@@ -1,0 +1,100 @@
+Implementation Steps
+1. Create Database and Collection
+use ecommerceDB
+
+db.createCollection("products")
+
+2. Insert Sample Product Documents
+db.products.insertMany([
+  {
+    name: "T-Shirt",
+    price: 499,
+    category: "Clothing",
+    variants: [
+      { color: "Red", size: "M", stock: 20 },
+      { color: "Blue", size: "L", stock: 15 },
+      { color: "Black", size: "S", stock: 10 }
+    ]
+  },
+  {
+    name: "Sneakers",
+    price: 2999,
+    category: "Footwear",
+    variants: [
+      { color: "White", size: "8", stock: 25 },
+      { color: "Black", size: "9", stock: 30 }
+    ]
+  },
+  {
+    name: "Wrist Watch",
+    price: 1999,
+    category: "Accessories",
+    variants: [
+      { color: "Silver", size: "Medium", stock: 12 },
+      { color: "Black", size: "Large", stock: 8 }
+    ]
+  }
+])
+
+3. Retrieve All Products
+db.products.find().pretty()
+
+4. Filter Products by Category
+
+Example — Get all Footwear products:
+
+db.products.find({ category: "Footwear" }).pretty()
+
+5. Project Specific Variant Details
+
+Example — Show product name and all variant colors only:
+
+db.products.find(
+  {},
+  { name: 1, "variants.color": 1, _id: 0 }
+)
+
+6. Find Products with Variant Stock Less Than 15
+db.products.find({ "variants.stock": { $lt: 15 } })
+
+7. Update a Variant’s Stock
+
+Example — Increase stock for “Blue” T-Shirt variant:
+
+db.products.updateOne(
+  { name: "T-Shirt", "variants.color": "Blue" },
+  { $inc: { "variants.$.stock": 5 } }
+)
+
+Expected Output
+
+Example Result of db.products.find().pretty()
+
+{
+  "name": "T-Shirt",
+  "price": 499,
+  "category": "Clothing",
+  "variants": [
+    { "color": "Red", "size": "M", "stock": 20 },
+    { "color": "Blue", "size": "L", "stock": 20 },
+    { "color": "Black", "size": "S", "stock": 10 }
+  ]
+}
+{
+  "name": "Sneakers",
+  "price": 2999,
+  "category": "Footwear",
+  "variants": [
+    { "color": "White", "size": "8", "stock": 25 },
+    { "color": "Black", "size": "9", "stock": 30 }
+  ]
+}
+{
+  "name": "Wrist Watch",
+  "price": 1999,
+  "category": "Accessories",
+  "variants": [
+    { "color": "Silver", "size": "Medium", "stock": 12 },
+    { "color": "Black", "size": "Large", "stock": 8 }
+  ]
+}
